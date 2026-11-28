@@ -7,7 +7,7 @@ import {
 
 import { exchangesApi, profileApi, requestsApi, skillsApi } from '../api/endpoints'
 import type {
-  ExchangeDetail, ExchangeOut, ProfileOut, RequestOut, SkillOut,
+  ExchangeDetail, ExchangeOut, RequestOut
 } from '../api/types'
 import { useAuth, DEMO_USERS } from '../auth/useAuth'
 import { ApiError } from '../api/client'
