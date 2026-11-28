@@ -48,6 +48,7 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 cd frontend
 npm install
+npm install lucide-react
 npm run dev
 ```
 
