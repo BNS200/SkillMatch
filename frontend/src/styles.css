@@ -202,8 +202,10 @@ h1,h2,p { margin-top: 0; }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .4px;
-  background: #f1f0ff;
-  color: #6a5bd8;
+  background: #e8f5ec;
+  color: #299b52;
 }
-.status-chip.status-pending { background: #fff4e5; color: #b6791f; }
-.status-chip.status-closed  { background: #f1f1f5; color: #77769c; }
+.status-chip.status-open     { background: #e8f5ec; color: #299b52; }
+.status-chip.status-pending  { background: #fff4e5; color: #b6791f; }
+.status-chip.status-accepted { background: #e8f5ec; color: #299b52; }
+.status-chip.status-closed   { background: #f1f1f5; color: #77769c; }

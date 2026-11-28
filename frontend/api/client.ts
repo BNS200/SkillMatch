@@ -11,13 +11,16 @@ export class ApiError extends Error {
   }
 }
 
-
 let authToken: string | null = null
+
 export function setAuthToken(token: string | null) {
   authToken = token
   if (token) localStorage.setItem('skillmatch_token', token)
   else localStorage.removeItem('skillmatch_token')
 }
+
+export function getAuthToken() { return authToken }
+
 export function loadAuthToken() {
   authToken = localStorage.getItem('skillmatch_token')
 }
@@ -29,15 +32,17 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
   if (authToken) headers.Authorization = `Bearer ${authToken}`
 
-  const res = await fetch(`${BASE_URL}${path}`, { ...init, headers })
+  const res = await fetch(`${BASE_URL}/api/v1${path}`, { ...init, headers })
 
   if (!res.ok) {
     let code = 'error'
     let message = `HTTP ${res.status}`
     try {
       const body = await res.json()
-      code = body.code ?? code
-      message = body.message ?? body.detail ?? message
+      // бэк отдаёт {error:{code,message}} — поддержим и плоский вариант
+      const err = body?.error ?? body
+      code = err?.code ?? code
+      message = err?.message ?? err?.detail ?? message
     } catch { /* ignore */ }
     throw new ApiError(res.status, code, message)
   }
